@@ -78,13 +78,6 @@ export const timeEntryFields: INodeProperties[] = [
                 default: 0,
             },
             {
-                displayName: 'Note',
-                name: 'note',
-                type: 'string',
-                default: '',
-                typeOptions: {rows: 3},
-            },
-            {
                 displayName: 'End Time',
                 name: 'time_end',
                 type: 'dateTime',
@@ -97,6 +90,20 @@ export const timeEntryFields: INodeProperties[] = [
                 type: 'string',
                 default: '',
                 description: 'Custom ID for the time entry. Auto-generated if omitted. Cannot be changed after creation.',
+            },
+            {
+                displayName: 'Locked',
+                name: 'locked',
+                type: 'boolean',
+                default: false,
+                description: 'Whether the entry is locked and can\'t be changed by regular users',
+            },
+            {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
             },
         ],
     },
@@ -160,6 +167,13 @@ export const timeEntryFields: INodeProperties[] = [
                 name: 'time_end',
                 type: 'dateTime',
                 default: '',
+            },
+            {
+                displayName: 'Locked',
+                name: 'locked',
+                type: 'boolean',
+                default: false,
+                description: 'Whether the entry is locked and can\'t be changed by regular users',
             },
             {
                 displayName: 'Note',

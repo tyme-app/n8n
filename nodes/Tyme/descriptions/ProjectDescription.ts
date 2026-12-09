@@ -113,6 +113,13 @@ export const projectFields: INodeProperties[] = [
                 description: 'Custom ID for the project. Auto-generated if omitted. Cannot be changed after creation.',
             },
             {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+            },
+            {
                 displayName: 'Planned Budget',
                 name: 'planned_budget',
                 type: 'number',
@@ -123,6 +130,13 @@ export const projectFields: INodeProperties[] = [
                 name: 'planned_duration',
                 type: 'number',
                 default: 0,
+            },
+            {
+                displayName: 'Recurring Period',
+                name: 'recurring_period',
+                type: 'number',
+                default: 0,
+                description: 'Resets the totals periodically. See the API docs for the encoding (none=0, daily=100, weekly=200+weekday, monthly=300+day, yearly=400+month).',
             },
             {
                 displayName: 'Rounding Method',
@@ -147,6 +161,16 @@ export const projectFields: INodeProperties[] = [
                 name: 'start_date',
                 type: 'dateTime',
                 default: '',
+            },
+            {
+                displayName: 'Tracking Mode',
+                name: 'tracking_mode',
+                type: 'options',
+                options: [
+                    {name: 'Slot', value: 0},
+                    {name: 'Cluster', value: 1},
+                ],
+                default: 0,
             },
         ],
     },
@@ -206,6 +230,13 @@ export const projectFields: INodeProperties[] = [
                 default: '',
             },
             {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+            },
+            {
                 displayName: 'Planned Budget',
                 name: 'planned_budget',
                 type: 'number',
@@ -216,6 +247,13 @@ export const projectFields: INodeProperties[] = [
                 name: 'planned_duration',
                 type: 'number',
                 default: 0,
+            },
+            {
+                displayName: 'Recurring Period',
+                name: 'recurring_period',
+                type: 'number',
+                default: 0,
+                description: 'Resets the totals periodically. See the API docs for the encoding (none=0, daily=100, weekly=200+weekday, monthly=300+day, yearly=400+month).',
             },
             {
                 displayName: 'Rounding Method',
@@ -240,6 +278,16 @@ export const projectFields: INodeProperties[] = [
                 name: 'start_date',
                 type: 'dateTime',
                 default: '',
+            },
+            {
+                displayName: 'Tracking Mode',
+                name: 'tracking_mode',
+                type: 'options',
+                options: [
+                    {name: 'Slot', value: 0},
+                    {name: 'Cluster', value: 1},
+                ],
+                default: 0,
             },
         ],
     },

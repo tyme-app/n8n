@@ -20,6 +20,17 @@ import {teamMemberFields, teamMemberOperations} from './descriptions/TeamMemberD
 import {timeEntryFields, timeEntryOperations} from './descriptions/TimeEntryDescription';
 import {timesFields, timesOperations} from './descriptions/TimesDescription';
 import {absenceFields, absenceOperations} from './descriptions/AbsenceDescription';
+import {fixedRateTaskFields, fixedRateTaskOperations} from './descriptions/FixedRateTaskDescription';
+import {
+    fixedRateSubTaskFields,
+    fixedRateSubTaskOperations,
+} from './descriptions/FixedRateSubTaskDescription';
+import {
+    fixedRateRecordFields,
+    fixedRateRecordOperations,
+} from './descriptions/FixedRateRecordDescription';
+import {mileageTaskFields, mileageTaskOperations} from './descriptions/MileageTaskDescription';
+import {mileageRecordFields, mileageRecordOperations} from './descriptions/MileageRecordDescription';
 import {TYME_API_BASE_URL} from './constants';
 
 function toTymeDate(value: unknown): string {
@@ -42,8 +53,13 @@ const ENTITY_TYPE_MAP: Record<string, string> = {
     project: 'Project',
     timedTask: 'TimedTask',
     timedSubTask: 'TimedSubTask',
+    fixedRateTask: 'FixedRateTask',
+    fixedRateSubTask: 'FixedRateSubTask',
+    mileageTask: 'MileageTask',
     timeEntry: 'TimedTaskRecord',
 };
+
+const CHILD_ENTITY_RESOURCES = ['timedTask', 'timedSubTask', 'fixedRateTask', 'fixedRateSubTask', 'mileageTask'];
 
 export class Tyme implements INodeType {
     description: INodeTypeDescription = {
@@ -67,6 +83,11 @@ export class Tyme implements INodeType {
                 noDataExpression: true,
                 options: [
                     {name: 'Absence', value: 'absence'},
+                    {name: 'Fixed Rate Record', value: 'fixedRateRecord'},
+                    {name: 'Fixed Rate Sub-Task', value: 'fixedRateSubTask'},
+                    {name: 'Fixed Rate Task', value: 'fixedRateTask'},
+                    {name: 'Mileage Record', value: 'mileageRecord'},
+                    {name: 'Mileage Task', value: 'mileageTask'},
                     {name: 'Project', value: 'project'},
                     {name: 'Project Category', value: 'projectCategory'},
                     {name: 'Summary', value: 'summary'},
@@ -88,6 +109,16 @@ export class Tyme implements INodeType {
             ...timedTaskFields,
             ...timedSubTaskOperations,
             ...timedSubTaskFields,
+            ...fixedRateTaskOperations,
+            ...fixedRateTaskFields,
+            ...fixedRateSubTaskOperations,
+            ...fixedRateSubTaskFields,
+            ...fixedRateRecordOperations,
+            ...fixedRateRecordFields,
+            ...mileageTaskOperations,
+            ...mileageTaskFields,
+            ...mileageRecordOperations,
+            ...mileageRecordFields,
             ...timeEntryOperations,
             ...timeEntryFields,
             ...timesOperations,
@@ -290,7 +321,112 @@ export class Tyme implements INodeType {
                     }
                 }
 
-                // ── Entities: ProjectCategory, Project, TimedTask, TimedSubTask ──────────────
+                // ── Fixed Rate Record ─────────────────────────────────────────────
+                if (resource === 'fixedRateRecord') {
+                    if (operation === 'create') {
+                        const fixedRateRecordCreateAdditional = (this.getNodeParameter('additionalFields', i) as Record<string, unknown>) ?? {};
+                        convertDateFields(fixedRateRecordCreateAdditional);
+                        const body: Record<string, unknown> = {
+                            type: 'FixedRateTaskRecord',
+                            related_id: this.getNodeParameter('related_id', i) as string,
+                            time_start: toTymeDate(this.getNodeParameter('time_start', i)),
+                            time_end: toTymeDate(this.getNodeParameter('time_end', i)),
+                            ...fixedRateRecordCreateAdditional,
+                        };
+                        responseData = await this.helpers.httpRequestWithAuthentication.call(
+                            this,
+                            'tymeOAuth2Api',
+                            {method: 'POST', url: `${TYME_API_BASE_URL}/data/update_entity`, body},
+                        );
+                        returnData.push({json: responseData as IDataObject, pairedItem: {item: i}});
+                        continue;
+                    }
+
+                    if (operation === 'update') {
+                        const fixedRateRecordUpdateFields = (this.getNodeParameter('updateFields', i) as Record<string, unknown>) ?? {};
+                        convertDateFields(fixedRateRecordUpdateFields);
+                        const body: Record<string, unknown> = {
+                            type: 'FixedRateTaskRecord',
+                            id: this.getNodeParameter('id', i) as string,
+                            related_id: this.getNodeParameter('related_id', i) as string,
+                            time_start: toTymeDate(this.getNodeParameter('time_start', i)),
+                            time_end: toTymeDate(this.getNodeParameter('time_end', i)),
+                            ...fixedRateRecordUpdateFields,
+                        };
+                        responseData = await this.helpers.httpRequestWithAuthentication.call(
+                            this,
+                            'tymeOAuth2Api',
+                            {method: 'POST', url: `${TYME_API_BASE_URL}/data/update_entity`, body},
+                        );
+                        returnData.push({json: responseData as IDataObject, pairedItem: {item: i}});
+                        continue;
+                    }
+
+                    if (operation === 'delete') {
+                        const id = this.getNodeParameter('id', i) as string;
+                        await this.helpers.httpRequestWithAuthentication.call(this, 'tymeOAuth2Api', {
+                            method: 'DELETE',
+                            url: `${TYME_API_BASE_URL}/data/entity`,
+                            qs: {time_ids: [id]},
+                        });
+                        returnData.push({json: {success: true}, pairedItem: {item: i}});
+                        continue;
+                    }
+                }
+
+                // ── Mileage Record ─────────────────────────────────────────────────
+                if (resource === 'mileageRecord') {
+                    if (operation === 'create') {
+                        const mileageRecordCreateAdditional = (this.getNodeParameter('additionalFields', i) as Record<string, unknown>) ?? {};
+                        convertDateFields(mileageRecordCreateAdditional);
+                        const body: Record<string, unknown> = {
+                            type: 'MileageTaskRecord',
+                            related_id: this.getNodeParameter('related_id', i) as string,
+                            time_start: toTymeDate(this.getNodeParameter('time_start', i)),
+                            ...mileageRecordCreateAdditional,
+                        };
+                        responseData = await this.helpers.httpRequestWithAuthentication.call(
+                            this,
+                            'tymeOAuth2Api',
+                            {method: 'POST', url: `${TYME_API_BASE_URL}/data/update_entity`, body},
+                        );
+                        returnData.push({json: responseData as IDataObject, pairedItem: {item: i}});
+                        continue;
+                    }
+
+                    if (operation === 'update') {
+                        const mileageRecordUpdateFields = (this.getNodeParameter('updateFields', i) as Record<string, unknown>) ?? {};
+                        convertDateFields(mileageRecordUpdateFields);
+                        const body: Record<string, unknown> = {
+                            type: 'MileageTaskRecord',
+                            id: this.getNodeParameter('id', i) as string,
+                            related_id: this.getNodeParameter('related_id', i) as string,
+                            time_start: toTymeDate(this.getNodeParameter('time_start', i)),
+                            ...mileageRecordUpdateFields,
+                        };
+                        responseData = await this.helpers.httpRequestWithAuthentication.call(
+                            this,
+                            'tymeOAuth2Api',
+                            {method: 'POST', url: `${TYME_API_BASE_URL}/data/update_entity`, body},
+                        );
+                        returnData.push({json: responseData as IDataObject, pairedItem: {item: i}});
+                        continue;
+                    }
+
+                    if (operation === 'delete') {
+                        const id = this.getNodeParameter('id', i) as string;
+                        await this.helpers.httpRequestWithAuthentication.call(this, 'tymeOAuth2Api', {
+                            method: 'DELETE',
+                            url: `${TYME_API_BASE_URL}/data/entity`,
+                            qs: {time_ids: [id]},
+                        });
+                        returnData.push({json: {success: true}, pairedItem: {item: i}});
+                        continue;
+                    }
+                }
+
+                // ── Entities: ProjectCategory, Project, TimedTask, TimedSubTask, FixedRateTask, FixedRateSubTask, MileageTask ──
+
                 const entityType = ENTITY_TYPE_MAP[resource];
                 if (!entityType) {
                     throw new NodeOperationError(this.getNode(), `Unknown resource: ${resource}`, {
@@ -304,7 +440,7 @@ export class Tyme implements INodeType {
 
                     const qs: IDataObject = {type: entityType};
                     if (name) qs.name = name;
-                    if (related_id) qs.parent_id = related_id;
+                    if (related_id) qs.related_id = related_id;
 
                     const response = await this.helpers.httpRequestWithAuthentication.call(
                         this,
@@ -328,7 +464,7 @@ export class Tyme implements INodeType {
 
                     const body: Record<string, unknown> = {type: entityType, name, ...additionalFields};
 
-                    if (resource === 'timedTask' || resource === 'timedSubTask') {
+                    if (CHILD_ENTITY_RESOURCES.includes(resource)) {
                         body.related_id = this.getNodeParameter('related_id', i) as string;
                     }
 

@@ -1,0 +1,205 @@
+import type {INodeProperties} from 'n8n-workflow';
+
+export const fixedRateRecordOperations: INodeProperties[] = [
+    {
+        displayName: 'Operation',
+        name: 'operation',
+        type: 'options',
+        noDataExpression: true,
+        displayOptions: {show: {resource: ['fixedRateRecord']}},
+        options: [
+            {
+                name: 'Create',
+                value: 'create',
+                description: 'Create a fixed rate record',
+                action: 'Create a fixed rate record',
+            },
+            {
+                name: 'Delete',
+                value: 'delete',
+                description: 'Delete a fixed rate record',
+                action: 'Delete a fixed rate record',
+            },
+            {
+                name: 'Update',
+                value: 'update',
+                description: 'Update a fixed rate record',
+                action: 'Update a fixed rate record',
+            },
+        ],
+        default: 'create',
+    },
+];
+
+export const fixedRateRecordFields: INodeProperties[] = [
+    // ── Create ──────────────────────────────────────────────────────────────
+    {
+        displayName: 'Fixed Rate Sub-Task ID',
+        name: 'related_id',
+        type: 'string',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['create']}},
+        description: 'ID of the fixed rate sub-task this record belongs to. Every sub-task needs exactly one record.',
+    },
+    {
+        displayName: 'Start Time',
+        name: 'time_start',
+        type: 'dateTime',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['create']}},
+        description: 'Should match the due_date of the sub-task',
+    },
+    {
+        displayName: 'End Time',
+        name: 'time_end',
+        type: 'dateTime',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['create']}},
+        description: 'Should match the due_date of the sub-task',
+    },
+    {
+        displayName: 'Additional Fields',
+        name: 'additionalFields',
+        type: 'collection',
+        placeholder: 'Add Field',
+        default: {},
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['create']}},
+        options: [
+            {
+                displayName: 'Billing State',
+                name: 'billing_state',
+                type: 'options',
+                options: [
+                    {name: 'Unbilled', value: 0},
+                    {name: 'Billed', value: 1},
+                    {name: 'Paid', value: 2},
+                ],
+                default: 0,
+            },
+            {
+                displayName: 'ID',
+                name: 'id',
+                type: 'string',
+                default: '',
+                description: 'Custom ID for the record. Auto-generated if omitted. Cannot be changed after creation.',
+            },
+            {
+                displayName: 'Locked',
+                name: 'locked',
+                type: 'boolean',
+                default: false,
+                description: 'Whether the record is locked and can\'t be changed by regular users',
+            },
+            {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+                description: 'Should match the note of the sub-task',
+            },
+            {
+                displayName: 'User ID',
+                name: 'user_id',
+                type: 'string',
+                default: '',
+                description: 'The user the sub-task is assigned to. If not provided: yours.',
+            },
+        ],
+    },
+
+    // ── Update ──────────────────────────────────────────────────────────────
+    {
+        displayName: 'Fixed Rate Record ID',
+        name: 'id',
+        type: 'string',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['update']}},
+        description: 'ID of the fixed rate record to update',
+    },
+    {
+        displayName: 'Fixed Rate Sub-Task ID',
+        name: 'related_id',
+        type: 'string',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['update']}},
+        description: 'ID of the fixed rate sub-task this record belongs to',
+    },
+    {
+        displayName: 'Start Time',
+        name: 'time_start',
+        type: 'dateTime',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['update']}},
+        description: 'Should match the due_date of the sub-task',
+    },
+    {
+        displayName: 'End Time',
+        name: 'time_end',
+        type: 'dateTime',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['update']}},
+        description: 'Should match the due_date of the sub-task',
+    },
+    {
+        displayName: 'Update Fields',
+        name: 'updateFields',
+        type: 'collection',
+        placeholder: 'Add Field',
+        default: {},
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['update']}},
+        options: [
+            {
+                displayName: 'Billing State',
+                name: 'billing_state',
+                type: 'options',
+                options: [
+                    {name: 'Unbilled', value: 0},
+                    {name: 'Billed', value: 1},
+                    {name: 'Paid', value: 2},
+                ],
+                default: 0,
+            },
+            {
+                displayName: 'Locked',
+                name: 'locked',
+                type: 'boolean',
+                default: false,
+                description: 'Whether the record is locked and can\'t be changed by regular users',
+            },
+            {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+                description: 'Should match the note of the sub-task',
+            },
+            {
+                displayName: 'User ID',
+                name: 'user_id',
+                type: 'string',
+                default: '',
+                description: 'The user the sub-task is assigned to',
+            },
+        ],
+    },
+
+    // ── Delete ──────────────────────────────────────────────────────────────
+    {
+        displayName: 'Fixed Rate Record ID',
+        name: 'id',
+        type: 'string',
+        required: true,
+        default: '',
+        displayOptions: {show: {resource: ['fixedRateRecord'], operation: ['delete']}},
+        description: 'ID of the fixed rate record to delete',
+    },
+];

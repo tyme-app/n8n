@@ -84,6 +84,12 @@ export const timedSubTaskFields: INodeProperties[] = [
         displayOptions: {show: {resource: ['timedSubTask'], operation: ['create']}},
         options: [
             {
+                displayName: 'Billable',
+                name: 'billable',
+                type: 'boolean',
+                default: true,
+            },
+            {
                 displayName: 'Completed Date',
                 name: 'completed_date',
                 type: 'dateTime',
@@ -107,6 +113,19 @@ export const timedSubTaskFields: INodeProperties[] = [
                 type: 'string',
                 default: '',
                 description: 'Custom ID for the timed sub-task. Auto-generated if omitted. Cannot be changed after creation.',
+            },
+            {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+            },
+            {
+                displayName: 'Planned Budget',
+                name: 'planned_budget',
+                type: 'number',
+                default: 0,
             },
             {
                 displayName: 'Planned Duration (Seconds)',
@@ -142,6 +161,12 @@ export const timedSubTaskFields: INodeProperties[] = [
         displayOptions: {show: {resource: ['timedSubTask'], operation: ['update']}},
         options: [
             {
+                displayName: 'Billable',
+                name: 'billable',
+                type: 'boolean',
+                default: true,
+            },
+            {
                 displayName: 'Completed Date',
                 name: 'completed_date',
                 type: 'dateTime',
@@ -164,6 +189,19 @@ export const timedSubTaskFields: INodeProperties[] = [
                 name: 'name',
                 type: 'string',
                 default: '',
+            },
+            {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+            },
+            {
+                displayName: 'Planned Budget',
+                name: 'planned_budget',
+                type: 'number',
+                default: 0,
             },
             {
                 displayName: 'Planned Duration (Seconds)',

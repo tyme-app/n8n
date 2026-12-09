@@ -115,10 +115,30 @@ export const timedTaskFields: INodeProperties[] = [
                 description: 'Custom ID for the timed task. Auto-generated if omitted. Cannot be changed after creation.',
             },
             {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+            },
+            {
+                displayName: 'Planned Budget',
+                name: 'planned_budget',
+                type: 'number',
+                default: 0,
+            },
+            {
                 displayName: 'Planned Duration (Seconds)',
                 name: 'planned_duration',
                 type: 'number',
                 default: 0,
+            },
+            {
+                displayName: 'Recurring Period',
+                name: 'recurring_period',
+                type: 'number',
+                default: 0,
+                description: 'Resets the totals periodically. Tasks should use the period of their project. See the API docs for the encoding (none=0, daily=100, weekly=200+weekday, monthly=300+day, yearly=400+month).',
             },
             {
                 displayName: 'Rounding Method',
@@ -196,6 +216,19 @@ export const timedTaskFields: INodeProperties[] = [
                 default: '',
             },
             {
+                displayName: 'Note',
+                name: 'note',
+                type: 'string',
+                default: '',
+                typeOptions: {rows: 3},
+            },
+            {
+                displayName: 'Planned Budget',
+                name: 'planned_budget',
+                type: 'number',
+                default: 0,
+            },
+            {
                 displayName: 'Planned Duration (Seconds)',
                 name: 'planned_duration',
                 type: 'number',
@@ -206,6 +239,13 @@ export const timedTaskFields: INodeProperties[] = [
                 name: 'related_id',
                 type: 'string',
                 default: '',
+            },
+            {
+                displayName: 'Recurring Period',
+                name: 'recurring_period',
+                type: 'number',
+                default: 0,
+                description: 'Resets the totals periodically. Tasks should use the period of their project. See the API docs for the encoding (none=0, daily=100, weekly=200+weekday, monthly=300+day, yearly=400+month).',
             },
             {
                 displayName: 'Rounding Method',
