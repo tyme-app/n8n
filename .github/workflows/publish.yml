@@ -80,7 +80,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          # Pinned below the current 'lts/*' (Node 26): isolated-vm@6.1.2, a
+          # dev-only transitive dependency pulled in via n8n-workflow's
+          # expression-runtime, fails to compile against Node 26's V8 headers.
+          # It builds cleanly on 24. Community node packages cannot carry an
+          # "overrides"/"resolutions" field to force a newer isolated-vm, so
+          # pin Node here instead.
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies

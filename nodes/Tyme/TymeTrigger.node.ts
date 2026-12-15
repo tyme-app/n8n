@@ -27,7 +27,7 @@ export class TymeTrigger implements INodeType {
     description: INodeTypeDescription = {
         displayName: 'Tyme Trigger',
         name: 'tymeTrigger',
-        icon: 'file:tyme.svg',
+        icon: {light: 'file:tyme_light.svg', dark: 'file:tyme_dark.svg'},
         group: ['trigger'],
         version: 1,
         subtitle: '={{$parameter["event"]}}',
@@ -85,7 +85,6 @@ export class TymeTrigger implements INodeType {
                 default: 'time',
             },
         ],
-		usableAsTool: true,
     };
 
     webhookMethods = {

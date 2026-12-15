@@ -65,7 +65,7 @@ export class Tyme implements INodeType {
     description: INodeTypeDescription = {
         displayName: 'Tyme',
         name: 'tyme',
-        icon: 'file:tyme.svg',
+        icon: {light: 'file:tyme_light.svg', dark: 'file:tyme_dark.svg'},
         group: ['output'],
         version: 1,
         subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
